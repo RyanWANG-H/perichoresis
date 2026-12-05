@@ -1,0 +1,2545 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Perichoresis：永恆之舞與神聖團契 | Ruihao Wang</title>
+  <style>
+    :root {
+      --bg-deep: #040509;
+      --bg-altar: #0b0e1c;
+      --gold-warm: #ebd3a0;
+      --gold-dim: rgba(235, 211, 160, 0.58);
+      --gold-faint: rgba(235, 211, 160, 0.16);
+      --gold-hairline: rgba(235, 211, 160, 0.14);
+      --ivory: #f5efe2;
+      --ivory-muted: rgba(245, 239, 226, 0.76);
+      --slate-whisper: rgba(188, 196, 216, 0.46);
+      --glass-obsidian: rgba(8, 10, 18, 0.74);
+      --glass-deep: rgba(6, 8, 15, 0.92);
+      --father-col: #f5d38e;
+      --son-col: #ba86ff;
+      --spirit-col: #68e5c3;
+      --crimson-warn: #e88976;
+      --serif-stack: "Cormorant Garamond", "EB Garamond", "Songti TC", "LiSong Pro", "Noto Serif TC", "PMingLiU", "STSong", Georgia, serif;
+      --sans-stack: -apple-system, BlinkMacSystemFont, "PingFang TC", "Heiti TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 620px;
+      overflow: hidden;
+      background-color: var(--bg-deep);
+      color: var(--ivory);
+      font-family: var(--serif-stack);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: none;
+      z-index: 1;
+    }
+
+    .ui-interactive {
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       PROLOGUE VEIL: Φῶς ἐκ Φωτός (2.5s Contemplative Threshold)
+       ========================================================================= */
+    .prologue-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      background: radial-gradient(circle at center, rgba(8, 10, 20, 0.92) 0%, rgba(4, 5, 9, 0.98) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.15s;
+      cursor: pointer;
+    }
+
+    .prologue-veil.dissolved {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .prologue-greek {
+      font-family: var(--serif-stack);
+      font-size: clamp(12px, 1.3vw, 15px);
+      letter-spacing: 0.34em;
+      color: var(--gold-dim);
+      margin-bottom: 14px;
+      opacity: 0;
+      transform: translateY(6px);
+      animation: prologueRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+    }
+
+    .prologue-main {
+      font-family: var(--serif-stack);
+      font-size: clamp(22px, 3.1vw, 34px);
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      color: var(--ivory);
+      text-shadow: 0 0 36px rgba(235, 211, 160, 0.28);
+      margin-bottom: 14px;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: prologueRise 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+    }
+
+    .prologue-line {
+      width: 44px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-warm), transparent);
+      margin-bottom: 12px;
+      opacity: 0;
+      animation: prologueRise 0.9s ease 0.45s forwards;
+    }
+
+    .prologue-sub {
+      font-family: var(--sans-stack);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: rgba(235, 211, 160, 0.50);
+      text-transform: uppercase;
+      opacity: 0;
+      animation: prologueRise 0.9s ease 0.55s forwards;
+    }
+
+    .prologue-author {
+      margin-top: 26px;
+      font-family: var(--serif-stack);
+      font-style: italic;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      color: rgba(235, 211, 160, 0.42);
+      opacity: 0;
+      animation: prologueRise 0.9s ease 0.7s forwards;
+    }
+
+    @keyframes prologueRise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================================================================
+       ARTIST WATERMARK / MUSEUM COLOPHON (Bottom-Right Signature)
+       Stays subtly present even in Zen / Screen-Recording Mode
+       ========================================================================= */
+    .artist-watermark {
+      position: fixed;
+      right: clamp(18px, 2.8vw, 34px);
+      bottom: clamp(16px, 2.4vw, 26px);
+      z-index: 22;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+
+    .artist-watermark.ready {
+      opacity: 1;
+    }
+
+    .watermark-rule {
+      width: 18px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(235, 211, 160, 0.36));
+    }
+
+    .watermark-text {
+      font-family: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+      font-size: 12.5px;
+      font-style: italic;
+      letter-spacing: 0.18em;
+      color: rgba(235, 211, 160, 0.44);
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.92);
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       ARCHITECTURAL MUSEUM HUD, LEFT VERTICAL RAIL & ZEN MODE
+       ========================================================================= */
+    .hud-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(14px, 2.4vw, 28px) clamp(16px, 2.8vw, 34px);
+      opacity: 0;
+      transition: opacity 0.85s ease;
+    }
+
+    .hud-layer.ready {
+      opacity: 1;
+    }
+
+    body.zen-mode .hud-layer,
+    body.zen-mode .abide-pill {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    body.zen-mode .hud-layer .ui-interactive {
+      pointer-events: none !important;
+    }
+
+    .zen-exit-pill {
+      position: fixed;
+      right: clamp(18px, 2.8vw, 34px);
+      top: clamp(16px, 2.4vw, 28px);
+      z-index: 25;
+      appearance: none;
+      background: rgba(8, 10, 18, 0.45);
+      border: 1px solid rgba(235, 211, 160, 0.16);
+      color: rgba(245, 239, 226, 0.42);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: var(--sans-stack);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    body.zen-mode .zen-exit-pill {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .zen-exit-pill:hover {
+      color: var(--ivory);
+      border-color: rgba(235, 211, 160, 0.48);
+      background: rgba(14, 18, 30, 0.85);
+    }
+
+    /* Left Column: Title Placard + Docked Left Control Rail */
+    .left-dock {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 13px;
+      width: fit-content;
+    }
+
+    .placard {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 450px;
+    }
+
+    .epigraph {
+      font-family: var(--sans-stack);
+      font-size: 10.5px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      font-weight: 500;
+    }
+
+    .work-title {
+      font-size: clamp(18px, 2.2vw, 25px);
+      font-weight: 400;
+      letter-spacing: 0.07em;
+      color: var(--ivory);
+      line-height: 1.25;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.88);
+    }
+
+    .work-title span.en {
+      font-style: italic;
+      color: var(--gold-warm);
+      margin-right: 5px;
+    }
+
+    .state-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      width: fit-content;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-hairline);
+      background: rgba(10, 13, 24, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-family: var(--sans-stack);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      color: var(--ivory-muted);
+      transition: border-color 0.4s ease, color 0.4s ease, background 0.4s ease;
+    }
+
+    .state-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-warm);
+      box-shadow: 0 0 10px var(--gold-warm);
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .state-pill.heresy {
+      border-color: rgba(232, 137, 118, 0.48);
+      color: #f6c4ba;
+      background: rgba(34, 14, 16, 0.72);
+    }
+
+    .state-pill.heresy .state-dot {
+      background: var(--crimson-warn);
+      box-shadow: 0 0 12px var(--crimson-warn);
+    }
+
+    .state-pill.communion {
+      border-color: rgba(235, 211, 160, 0.48);
+      color: #fff6e0;
+      background: rgba(28, 24, 16, 0.68);
+    }
+
+    .state-pill.creed {
+      border-color: rgba(196, 174, 245, 0.45);
+      color: #f2ecff;
+      background: rgba(18, 16, 30, 0.72);
+    }
+
+    /* Compact Left Vertical Rail (Never overlaps center Creed text!) */
+    .left-rail {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 7px;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .left-rail.yield-sanctuary {
+      opacity: 0;
+      transform: translateX(-8px);
+      pointer-events: none;
+    }
+
+    .left-rail.yield-sanctuary .ui-interactive {
+      pointer-events: none;
+    }
+
+    .creed-pills-group {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 2px;
+      padding: 5px;
+      border-radius: 14px;
+      background: rgba(8, 10, 18, 0.66);
+      border: 1px solid var(--gold-hairline);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      min-width: 112px;
+    }
+
+    .creed-pill {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ivory-muted);
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-family: var(--sans-stack);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-align: left;
+      transition: all 0.22s ease;
+    }
+
+    .creed-pill:hover, .creed-pill.active {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(235, 211, 160, 0.36);
+      color: var(--ivory);
+    }
+
+    .pill-divider {
+      height: 1px;
+      background: rgba(235, 211, 160, 0.14);
+      margin: 3px 6px;
+    }
+
+    .hypostasis-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .rail-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      min-width: 112px;
+    }
+
+    .museum-btn {
+      appearance: none;
+      background: var(--glass-obsidian);
+      border: 1px solid var(--gold-hairline);
+      color: var(--ivory-muted);
+      padding: 6.5px 12px;
+      border-radius: 999px;
+      font-family: var(--sans-stack);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .museum-btn:hover {
+      border-color: rgba(235, 211, 160, 0.48);
+      color: var(--ivory);
+      background: rgba(20, 24, 38, 0.88);
+      transform: translateX(2px);
+    }
+
+    /* =========================================================================
+       BORDERLESS ENGRAVED INSCRIPTIONS (Clear of Left Rail on all viewports)
+       ========================================================================= */
+    .creed-card {
+      position: fixed;
+      top: clamp(98px, 11.8vh, 124px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      width: min(500px, calc(100vw - 300px));
+      padding: 12px 18px;
+      background: radial-gradient(ellipse at center, rgba(5, 7, 15, 0.84) 0%, rgba(5, 7, 15, 0.46) 62%, rgba(5, 7, 15, 0) 100%);
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s;
+      z-index: 14;
+      pointer-events: none;
+    }
+
+    .creed-card.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .creed-card::before {
+      content: "";
+      display: block;
+      width: 34px;
+      height: 1px;
+      margin: 0 auto 9px;
+      background: linear-gradient(90deg, transparent, var(--creed-accent, var(--gold-warm)), transparent);
+    }
+
+    .creed-card-header {
+      font-family: var(--sans-stack);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      font-weight: 500;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+    }
+
+    .creed-card-body {
+      font-family: var(--serif-stack);
+      font-size: clamp(14.5px, 1.5vw, 17px);
+      line-height: 1.68;
+      color: var(--ivory);
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.98), 0 0 28px rgba(4, 5, 10, 0.95);
+    }
+
+    /* Layer 3: Borderless Engraved Nocturnal Inscriptions */
+    .communion-ring {
+      position: fixed;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .patristic-node {
+      position: absolute;
+      max-width: clamp(195px, 24.5vw, 305px);
+      padding: 12px 14px;
+      background: radial-gradient(ellipse at center, rgba(4, 6, 13, 0.78) 0%, rgba(4, 6, 13, 0.38) 64%, rgba(4, 6, 13, 0) 100%);
+      opacity: 0;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .patristic-node::before {
+      content: "";
+      display: block;
+      width: 26px;
+      height: 1px;
+      margin-bottom: 7px;
+      background: linear-gradient(90deg, var(--gold-warm), transparent);
+      opacity: 0.7;
+    }
+
+    .node-north::before,
+    .node-south::before {
+      margin: 0 auto 7px;
+      width: 34px;
+      background: linear-gradient(90deg, transparent, var(--gold-warm), transparent);
+    }
+
+    .node-east {
+      text-align: right;
+    }
+
+    .node-east::before {
+      margin-left: auto;
+      background: linear-gradient(90deg, transparent, var(--gold-warm));
+    }
+
+    .patristic-node .cite {
+      font-family: var(--sans-stack);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: var(--gold-warm);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96);
+    }
+
+    .patristic-node .passage {
+      font-family: var(--serif-stack);
+      font-size: clamp(13px, 1.22vw, 15px);
+      line-height: 1.68;
+      color: rgba(247, 242, 232, 0.94);
+      letter-spacing: 0.03em;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.98), 0 0 26px rgba(4, 5, 10, 0.95);
+    }
+
+    .node-north {
+      top: clamp(92px, 10.8vh, 112px);
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      max-width: min(490px, calc(100vw - 36px));
+      text-align: center;
+    }
+    .node-north.revealed {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .node-west {
+      left: clamp(14px, 2.8vw, 44px);
+      top: 50%;
+      transform: translateY(-50%) translateX(-10px);
+    }
+    .node-west::before {
+      background: linear-gradient(90deg, #c89eff, transparent);
+    }
+    .node-west.revealed {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .node-east {
+      right: clamp(14px, 2.8vw, 44px);
+      top: 50%;
+      transform: translateY(-50%) translateX(10px);
+    }
+    .node-east.revealed {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .node-south {
+      bottom: clamp(82px, 11.2vh, 112px);
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      max-width: min(545px, calc(100vw - 36px));
+      text-align: center;
+    }
+    .node-south.revealed {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Layer 1: Heresy Feedback Overlay */
+    .heresy-banner {
+      position: fixed;
+      left: 50%;
+      bottom: clamp(88px, 12.5vh, 120px);
+      transform: translateX(-50%) translateY(14px);
+      width: min(620px, calc(100vw - 32px));
+      padding: 16px 24px;
+      background: radial-gradient(ellipse at center, rgba(22, 10, 14, 0.90) 0%, rgba(12, 7, 11, 0.72) 72%, rgba(8, 5, 9, 0) 100%);
+      border-top: 1px solid rgba(232, 137, 118, 0.36);
+      border-bottom: 1px solid rgba(232, 137, 118, 0.22);
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .heresy-banner.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .heresy-tag {
+      font-family: var(--sans-stack);
+      font-size: 10.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--crimson-warn);
+      margin-bottom: 6px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+    }
+
+    .heresy-quote {
+      font-family: var(--serif-stack);
+      font-size: clamp(15.5px, 1.9vw, 19.5px);
+      line-height: 1.52;
+      color: #fff3ee;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.98);
+    }
+
+    .heresy-sub {
+      font-family: var(--sans-stack);
+      font-size: 11.5px;
+      line-height: 1.58;
+      color: rgba(242, 224, 218, 0.75);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Center-Bottom Contemplative Guidance */
+    .abide-pill {
+      position: fixed;
+      bottom: clamp(62px, 8.2vh, 80px);
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--sans-stack);
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      color: var(--slate-whisper);
+      z-index: 11;
+      pointer-events: none;
+      text-align: center;
+      transition: color 0.4s ease, opacity 0.4s ease;
+      white-space: nowrap;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Symmetric Axial Bottom Bar */
+    .bottom-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .cluster-label {
+      font-family: var(--sans-stack);
+      font-size: 10px;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      color: var(--slate-whisper);
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stress-pill {
+      appearance: none;
+      background: rgba(10, 13, 22, 0.70);
+      border: 1px solid var(--gold-hairline);
+      color: var(--ivory-muted);
+      padding: 6px 13.5px;
+      border-radius: 999px;
+      font-family: var(--sans-stack);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: all 0.25s ease;
+    }
+
+    .stress-pill:hover {
+      border-color: rgba(235, 211, 160, 0.45);
+      color: var(--ivory);
+      background: rgba(20, 25, 40, 0.86);
+    }
+
+    .stress-pill:active, .stress-pill.holding {
+      border-color: rgba(232, 137, 118, 0.75);
+      color: #ffd7ce;
+      background: rgba(48, 18, 20, 0.88);
+      box-shadow: 0 0 20px rgba(232, 137, 118, 0.24);
+      transform: scale(0.97);
+    }
+
+    /* Slide-over Theological Exegesis Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 4, 8, 0.62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 40;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s;
+      cursor: default;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .exegesis-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(520px, 92vw);
+      background: var(--glass-deep);
+      border-left: 1px solid rgba(235, 211, 160, 0.22);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      z-index: 45;
+      padding: clamp(22px, 3.8vw, 36px);
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: default;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .exegesis-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--gold-hairline);
+      margin-bottom: 20px;
+    }
+
+    .drawer-close {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--gold-hairline);
+      color: var(--ivory-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .drawer-close:hover {
+      border-color: var(--gold-warm);
+      color: var(--ivory);
+    }
+
+    .drawer-section {
+      margin-bottom: 20px;
+    }
+
+    .drawer-section h3 {
+      font-family: var(--sans-stack);
+      font-size: 11.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-warm);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .drawer-section p, .drawer-section li {
+      font-family: var(--serif-stack);
+      font-size: 14.5px;
+      line-height: 1.78;
+      color: rgba(245, 239, 226, 0.86);
+      margin-bottom: 8px;
+    }
+
+    .drawer-section ul {
+      padding-left: 18px;
+    }
+
+    .drawer-section strong {
+      color: #fff8ea;
+      font-weight: 600;
+    }
+
+    .creed-quote-box {
+      padding: 12px 15px;
+      border-left: 2px solid var(--son-col);
+      background: rgba(186, 134, 255, 0.06);
+      border-radius: 0 8px 8px 0;
+      margin: 10px 0;
+      font-size: 14px;
+      line-height: 1.72;
+      color: var(--ivory);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .spec-card {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--gold-hairline);
+      font-family: var(--sans-stack);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--ivory-muted);
+    }
+
+    .spec-card span {
+      display: block;
+      font-size: 10px;
+      color: var(--gold-dim);
+      letter-spacing: 0.1em;
+      margin-bottom: 3px;
+    }
+
+    .drawer-colophon {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--gold-hairline);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 13.5px;
+      letter-spacing: 0.12em;
+      color: var(--gold-dim);
+      text-align: right;
+    }
+
+    @media (max-width: 920px) {
+      .abide-pill {
+        display: none;
+      }
+      .node-west, .node-east {
+        max-width: clamp(155px, 28vw, 215px);
+        padding: 8px 10px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .creed-card {
+        top: auto;
+        bottom: 92px;
+        width: calc(100vw - 32px);
+      }
+      .artist-watermark {
+        top: 16px;
+        bottom: auto;
+        right: 16px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .node-west, .node-east {
+        display: none;
+      }
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage" aria-label="Perichoresis 永恆之舞與神聖團契交互畫布"></canvas>
+
+  <!-- Opening Contemplative Veil (Φῶς ἐκ Φωτός) -->
+  <div id="prologueVeil" class="prologue-veil" role="dialog" aria-label="出於光而為光序幕">
+    <div class="prologue-greek">ΦΩΣ ΕΚ ΦΩΤΟΣ</div>
+    <div class="prologue-main">出於光而為光 · 出於真神而為真神</div>
+    <div class="prologue-line"></div>
+    <div class="prologue-sub">Nicene Creed &amp; Perichoresis · 輕觸任意處進入靜觀</div>
+    <div class="prologue-author">Ruihao Wang</div>
+  </div>
+
+  <!-- Zen Mode Discreet Exit Pill (Top-Right so Bottom-Right Watermark stays unobstructed) -->
+  <button id="zenExitBtn" class="zen-exit-pill" type="button" title="按空白鍵或點擊恢復介面">
+    退出靜觀模式 · Space
+  </button>
+
+  <!-- Museum Colophon / Artist Signature Watermark (Bottom-Right) -->
+  <div id="artistWatermark" class="artist-watermark" aria-label="Created by Ruihao Wang">
+    <span class="watermark-rule" aria-hidden="true"></span>
+    <span class="watermark-text">Ruihao Wang</span>
+  </div>
+
+  <!-- Layer 2: Nicene Creed Single-Hypostasis Engraved Inscription -->
+  <div id="creedCard" class="creed-card" aria-live="polite">
+    <div id="creedCardHeader" class="creed-card-header">《尼西亞信經》· 聖父宣信</div>
+    <div id="creedCardBody" class="creed-card-body">「我信獨一上帝，全能的父，創造天地和有形無形萬物的主。」</div>
+  </div>
+
+  <!-- Layer 3: Borderless Engraved 4-Dimensional Sanctuary Inscriptions -->
+  <div class="communion-ring" aria-live="polite">
+    <div id="nodeNorth" class="patristic-node node-north">
+      <div class="cite">《約翰福音》17:21（和合本）· 團契之邀</div>
+      <div class="passage">「使他們都合而為一；正如你父在我裏面，我在你裏面，使他們也在我們裏面，叫世人可以信你差了我來。」</div>
+    </div>
+
+    <div id="nodeWest" class="patristic-node node-west">
+      <div class="cite" style="color: #d4b4ff;">《尼西亞信經》（381）· 同質與同榮判準</div>
+      <div class="passage">「出於光而為光，出於真神而為真神，受生而非被造，與父一體（<i>Homoousios</i>）……聖靈，賜生命的主，從父〔和子〕出來，與父、子同受敬拜，同享尊榮。」</div>
+    </div>
+
+    <div id="nodeEast" class="patristic-node node-east">
+      <div class="cite">拿先斯的格列高利《神學講演錄》· 亞他那修傳統</div>
+      <div class="passage">「我一思及獨一，便被三者的光芒環繞；我一辨析三者，便即刻被帶回獨一的奧秘。」受造之人在恩典中領受光照，卻不混同於造物主本體。</div>
+    </div>
+
+    <div id="nodeSouth" class="patristic-node node-south">
+      <div class="cite">魯布廖夫《三一聖像》席前空位 · 牧養回應</div>
+      <div class="passage">游標未被吞噬（拒絕泛神論），亦不再孤懸於幽暗（超越現代存在性孤獨）——人渴望愛與聯結，只因我們是按永恆團契的三一神形象（<i>Imago Trinitatis</i>）所造。</div>
+    </div>
+  </div>
+
+  <!-- Layer 1: Heresy Stress-Test Theological Feedback -->
+  <div id="heresyBanner" class="heresy-banner" role="status" aria-live="assertive">
+    <div id="heresyTag" class="heresy-tag">MODALISM · 形態論</div>
+    <div id="heresyQuote" class="heresy-quote">「位格的消融：形態論（Modalism）使永恆的愛退化為孤獨的獨白。」</div>
+    <div id="heresySub" class="heresy-sub">鬆開交互後，三個光體將自動復歸正統 Perichoresis 的動態平衡。</div>
+  </div>
+
+  <!-- Subtle Center-Bottom Contemplative Guidance -->
+  <div id="guideWhisper" class="abide-pill">
+    懸停光體顯影《尼西亞信經》與三一盾圖 · 移入中心空席進入團契 · 按空白鍵切換靜觀錄屏模式
+  </div>
+
+  <!-- Museum Architectural HUD -->
+  <div id="hudLayer" class="hud-layer">
+    <div class="left-dock">
+      <header class="placard">
+        <div class="epigraph">ΠΕΡΙΧΩΡΗΣΙΣ · Contemplative Visual Exegesis</div>
+        <h1 class="work-title"><span class="en">Perichoresis:</span>永恆之舞與神聖團契</h1>
+        <div id="statePill" class="state-pill">
+          <span class="state-dot"></span>
+          <span id="stateText">內在三一 · 正統互滲互存（Homoousios）</span>
+        </div>
+      </header>
+
+      <!-- Docked Left Vertical Rail (Narrow ~114px column on the left so center Creed text never collides) -->
+      <nav id="leftRail" class="left-rail" aria-label="信經位格與視圖控制">
+        <div class="creed-pills-group" role="group" aria-label="尼西亞信經與三一盾圖">
+          <button class="creed-pill ui-interactive" data-hypostasis="0" type="button" title="檢視《尼西亞信經》聖父宣信與三一盾圖">
+            <span class="hypostasis-dot" style="background: var(--father-col); box-shadow: 0 0 8px var(--father-col);"></span>
+            聖父
+          </button>
+          <button class="creed-pill ui-interactive" data-hypostasis="1" type="button" title="檢視《尼西亞信經》聖子宣信與三一盾圖">
+            <span class="hypostasis-dot" style="background: var(--son-col); box-shadow: 0 0 8px var(--son-col);"></span>
+            聖子
+          </button>
+          <button class="creed-pill ui-interactive" data-hypostasis="2" type="button" title="檢視《尼西亞信經》聖靈宣信與三一盾圖">
+            <span class="hypostasis-dot" style="background: var(--spirit-col); box-shadow: 0 0 8px var(--spirit-col);"></span>
+            聖靈
+          </button>
+          <div class="pill-divider" aria-hidden="true"></div>
+          <button id="scutumToggleBtn" class="creed-pill ui-interactive" type="button" title="常駐顯影《亞他那修信經》三一盾圖（Scutum Fidei: IS / IS NOT）">
+            <span class="hypostasis-dot" style="border: 1.2px solid var(--gold-warm); background: transparent;"></span>
+            三一盾圖
+          </button>
+        </div>
+
+        <div class="rail-actions">
+          <button id="zenToggleBtn" class="museum-btn ui-interactive" type="button" title="隱藏所有介面按鈕以供純淨觀想或演示錄屏（快捷鍵：Space）">
+            靜觀模式
+          </button>
+          <button id="infoBtn" class="museum-btn ui-interactive" type="button">
+            視覺釋經說明
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <footer class="bottom-bar">
+      <div class="cluster-label">Heresy Stress-Test · 按住體驗張力邊界（或直接於畫布拖拽／滾輪操作光體）</div>
+      <div class="pill-row">
+        <button class="stress-pill ui-interactive" data-stress="modalism" type="button">
+          按住：形態論 · 消融
+        </button>
+        <button class="stress-pill ui-interactive" data-stress="tritheism" type="button">
+          按住：三神論 · 割裂
+        </button>
+        <button class="stress-pill ui-interactive" data-stress="subordinationism" type="button">
+          按住：從屬論 · 等級
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Theological Exegesis Slide-over Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="exegesisDrawer" class="exegesis-drawer" aria-label="作品神學與信經說明">
+    <div class="drawer-header">
+      <div>
+        <div class="epigraph">Theological &amp; Iconographic Statement</div>
+        <h2 class="work-title" style="font-size: 21px; margin-top: 4px;">《Perichoresis》視覺釋經與信經說明</h2>
+      </div>
+      <button id="drawerCloseBtn" class="drawer-close" type="button" aria-label="關閉說明">✕</button>
+    </div>
+
+    <div class="drawer-section">
+      <h3>一、 靜默觀想（Hesychia）與起源關係（Relations of Origin）</h3>
+      <p>
+        為超越傳統靜態比喻易落入形態論或部分論的侷限，本作品結合東方教父的<strong>互滲互存（<i>Perichoresis</i>）</strong>與位格<strong>起源關係</strong>：光流始終自<strong>聖父（神性之源 <i>Fons Deitatis</i>）</strong>湧出——一道凝練光珠流向聖子象徵<strong>「永遠受生（Eternal Generation）」</strong>，一道呼吸光霧流向聖靈並匯入來自聖子的紫晶微光，直觀詮釋<strong>「從父〔和子〕出來（Eternal Procession）」</strong>，而子與靈則以愛的光暈回映於父。
+      </p>
+    </div>
+
+    <div class="drawer-section">
+      <h3>二、 聖像色彩與微觀光核特徵（Idioma）</h3>
+      <ul>
+        <li>
+          <strong>聖父（琥珀暖金 · THE FATHER）</strong>：內蘊恆星放射源光環，象徵非受生的本源與不可靠近之光（提前 6:16）。
+        </li>
+        <li>
+          <strong>聖子（拜占庭帝王紫 · THE SON）</strong>：光核內嵌極細微的<strong>十字星芒（<i>Logos</i> 與十架救贖）</strong>；紫色兼具永恆君尊與受難紫袍（約 19:2）雙重基督論意涵，紅與藍交融隱喻基督神人二性的聯合。
+        </li>
+        <li>
+          <strong>聖靈（賜生命翡翠青 · THE HOLY SPIRIT）</strong>：環繞三縷如風與火舌般的呼吸光霧，象徵賜生命之主。三色於中心加法疊合為純淨白金光芒（<strong>同質 <i>Homoousios</i></strong>）。
+        </li>
+      </ul>
+    </div>
+
+    <div class="drawer-section">
+      <h3>三、 《尼西亞信經》與「三一盾圖（Scutum Fidei）」合璧</h3>
+      <div class="creed-quote-box">
+        「我信獨一上帝，全能的父……我信獨一主耶穌基督，出於光而為光，出於真神而為真神，受生而非被造，與父一體（<i>Homoousios</i>）……我信聖靈，賜生命的主，從父〔和子〕出來，與父、子同受敬拜，同享尊榮。」
+      </div>
+      <p>
+        當懸停位格或開啟左側<strong>「三一盾圖」</strong>時，動態光舞中將隱微顯影《亞他那修信經》經典的三一盾圖（<i>Scutum Fidei</i>）英文關係拓撲：向心軸線標記 <strong>IS</strong>（<code>THE FATHER / SON / HOLY SPIRIT IS GOD</code>），外圍弧線標記 <strong>IS NOT</strong>（三位格彼此區分而不混淆），將希臘教父的動態團契與拉丁信經的邏輯界限融為一體。
+      </p>
+    </div>
+
+    <div class="drawer-section">
+      <h3>四、 交互與演示錄屏快捷指南</h3>
+      <div class="spec-grid">
+        <div class="spec-card">
+          <span>信經與三一盾圖 · CREED</span>
+          懸停／輕觸光體，或點擊左側「聖父／聖子／聖靈／三一盾圖」
+        </div>
+        <div class="spec-card">
+          <span>經世團契 · COMMUNION</span>
+          將游標移入中心開放空席（輕點中心可鎖定駐留默想四維銘文）
+        </div>
+        <div class="spec-card">
+          <span>異端張力測試 · STRESS-TEST</span>
+          向心聚攏（形態論）、向邊緣拉扯（三神論）、滾輪縮放（從屬論）
+        </div>
+        <div class="spec-card">
+          <span>純淨錄屏 · ZEN MODE</span>
+          點擊左側「靜觀模式」或按鍵盤 <strong>Space（空白鍵）</strong> 隱藏所有按鈕
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-colophon">
+      Interactive Theological Art by Ruihao Wang
+    </div>
+  </aside>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // =========================================================================
+      // 1. DOM ELEMENTS & THEOLOGICAL CONFIGURATION
+      // =========================================================================
+      const canvas = document.getElementById('stage');
+      const ctx = canvas.getContext('2d', { alpha: false });
+
+      const prologueVeil = document.getElementById('prologueVeil');
+      const hudLayer = document.getElementById('hudLayer');
+      const leftRail = document.getElementById('leftRail');
+      const artistWatermark = document.getElementById('artistWatermark');
+      const zenToggleBtn = document.getElementById('zenToggleBtn');
+      const zenExitBtn = document.getElementById('zenExitBtn');
+      const scutumToggleBtn = document.getElementById('scutumToggleBtn');
+
+      const statePill = document.getElementById('statePill');
+      const stateText = document.getElementById('stateText');
+      const creedCard = document.getElementById('creedCard');
+      const creedCardHeader = document.getElementById('creedCardHeader');
+      const creedCardBody = document.getElementById('creedCardBody');
+
+      const heresyBanner = document.getElementById('heresyBanner');
+      const heresyTag = document.getElementById('heresyTag');
+      const heresyQuote = document.getElementById('heresyQuote');
+      const heresySub = document.getElementById('heresySub');
+      const guideWhisper = document.getElementById('guideWhisper');
+
+      const nodeNorth = document.getElementById('nodeNorth');
+      const nodeWest = document.getElementById('nodeWest');
+      const nodeEast = document.getElementById('nodeEast');
+      const nodeSouth = document.getElementById('nodeSouth');
+
+      const creedPills = Array.from(document.querySelectorAll('.creed-pill[data-hypostasis]'));
+      const stressBtns = Array.from(document.querySelectorAll('.stress-pill'));
+
+      const infoBtn = document.getElementById('infoBtn');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const exegesisDrawer = document.getElementById('exegesisDrawer');
+      const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+
+      const HERESY_CONTENT = {
+        modalism: {
+          tag: 'MODALISM · 形態論（撒伯流主義）',
+          quote: '「位格的消融：形態論（Modalism）使永恆的愛退化為孤獨的獨白。」',
+          sub: '抹殺聖父、聖子、聖靈真實的位格區分（IS NOT），違背《尼西亞信經》對三個位格的分別宣信。鬆開後自動復歸平衡。',
+          pill: '異端張力警訊 · 形態論（位格消融）'
+        },
+        tritheism: {
+          tag: 'TRITHEISM · 三神論（本體割裂）',
+          quote: '「本體的割裂：三神論（Tritheism）破壞了獨一真神的合一。」',
+          sub: '背離《尼西亞信經》「我信獨一上帝……與父一體（Homoousios）」的合一根基，使三位格碎裂為離散諸神。',
+          pill: '異端張力警訊 · 三神論（本體割裂）'
+        },
+        subordinationism: {
+          tag: 'SUBORDINATIONISM · 從屬論（等級失衡）',
+          quote: '「位格的等級化：從屬論（Subordinationism）否定了三一神同尊同榮的本質。」',
+          sub: '《尼西亞信經》宣告聖子「受生而非被造，與父一體」，聖靈「與父、子同受敬拜，同享尊榮」，拒絕任何等級從屬。',
+          pill: '異端張力警訊 · 從屬論（位格等級化）'
+        }
+      };
+
+      const HYPOSTASES_SPEC = [
+        {
+          id: 0,
+          name: '聖父',
+          eng: 'THE FATHER',
+          greek: 'ΠΑΤΗΡ',
+          rgb: [245, 211, 142],
+          auraRgb: [238, 192, 112],
+          coreRgb: [255, 250, 236],
+          accentHex: '#f5d38e',
+          creedTitle: '《尼西亞信經》第一條 · 聖父宣信（THE FATHER · Fons Deitatis）',
+          creedText: '「我信獨一上帝，全能的父，創造天地和有形無形萬物的主。」'
+        },
+        {
+          id: 1,
+          name: '聖子',
+          eng: 'THE SON',
+          greek: 'ΛΟΓΟΣ',
+          rgb: [186, 134, 255],
+          auraRgb: [152, 94, 240],
+          coreRgb: [250, 242, 255],
+          accentHex: '#c89eff',
+          creedTitle: '《尼西亞信經》第二條 · 聖子宣信（THE SON · Homoousios）',
+          creedText: '「我信獨一主耶穌基督，上帝的獨生子，在萬世以前為父所生，出於光而為光，出於真神而為真神，受生而非被造，與父一體（Homoousios），萬物都是藉著祂造的。」'
+        },
+        {
+          id: 2,
+          name: '聖靈',
+          eng: 'THE HOLY SPIRIT',
+          greek: 'ΠΝΕΥΜΑ',
+          rgb: [104, 229, 195],
+          auraRgb: [68, 198, 166],
+          coreRgb: [236, 255, 250],
+          accentHex: '#68e5c3',
+          creedTitle: '《尼西亞信經》第三條 · 聖靈宣信（THE HOLY SPIRIT · Vivificans）',
+          creedText: '「我信聖靈，賜生命的主，從父〔和子〕出來，與父、子同受敬拜，同享尊榮，曾藉著眾先知說話。」'
+        }
+      ];
+
+      // =========================================================================
+      // 2. PROLOGUE & ZEN MODE MANAGEMENT
+      // =========================================================================
+      let prologueDismissed = false;
+      let introBloom = 0.08;
+
+      function dismissPrologue() {
+        if (prologueDismissed) return;
+        prologueDismissed = true;
+        prologueVeil.classList.add('dissolved');
+        hudLayer.classList.add('ready');
+        artistWatermark.classList.add('ready');
+      }
+
+      setTimeout(dismissPrologue, 2450);
+      prologueVeil.addEventListener('pointerdown', dismissPrologue);
+
+      let zenMode = false;
+      function toggleZenMode(forceState) {
+        zenMode = typeof forceState === 'boolean' ? forceState : !zenMode;
+        document.body.classList.toggle('zen-mode', zenMode);
+      }
+
+      zenToggleBtn.addEventListener('click', () => toggleZenMode(true));
+      zenExitBtn.addEventListener('click', () => toggleZenMode(false));
+
+      // =========================================================================
+      // 3. PROCEDURAL GRAIN TEXTURE & VIEWPORT GEOMETRY
+      // =========================================================================
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let cx = width * 0.5;
+      let cy = height * 0.5;
+      let baseRadius = Math.min(width, height) * 0.182;
+      let grainPattern = null;
+
+      function buildGrainPattern() {
+        const gCanvas = document.createElement('canvas');
+        gCanvas.width = 140;
+        gCanvas.height = 140;
+        const gCtx = gCanvas.getContext('2d');
+        const img = gCtx.createImageData(140, 140);
+        const data = img.data;
+        for (let i = 0; i < data.length; i += 4) {
+          const v = (Math.random() * 255) | 0;
+          data[i] = v;
+          data[i + 1] = v;
+          data[i + 2] = v + 10 > 255 ? 255 : v + 10;
+          data[i + 3] = 7;
+        }
+        gCtx.putImageData(img, 0, 0);
+        grainPattern = ctx.createPattern(gCanvas, 'repeat');
+      }
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cx = width * 0.5;
+        cy = height * 0.5;
+        baseRadius = Math.max(82, Math.min(width, height) * 0.182);
+        buildGrainPattern();
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      // =========================================================================
+      // 4. PHYSICS, RELATIONS OF ORIGIN & SCUTUM FIDEI STATE
+      // =========================================================================
+      const orbs = HYPOSTASES_SPEC.map((spec, idx) => {
+        const angle = (idx * Math.PI * 2) / 3;
+        return {
+          spec,
+          x: cx + Math.cos(angle) * baseRadius * 0.42,
+          y: cy + Math.sin(angle) * baseRadius * 0.42,
+          vx: 0,
+          vy: 0,
+          scale: 0.75,
+          brightness: 0.5,
+          trail: []
+        };
+      });
+
+      const dustMotes = Array.from({ length: 48 }, () => ({
+        rx: Math.random(),
+        ry: Math.random(),
+        size: 0.6 + Math.random() * 1.35,
+        alpha: 0.08 + Math.random() * 0.22,
+        speed: 0.004 + Math.random() * 0.009,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      const originStreams = [
+        ...Array.from({ length: 7 }, (_, k) => ({
+          kind: 'generation',
+          from: 0,
+          to: 1,
+          t: k / 7,
+          speed: 0.26
+        })),
+        ...Array.from({ length: 6 }, (_, k) => ({
+          kind: 'procession',
+          from: 0,
+          to: 2,
+          t: (k / 6 + 0.08) % 1,
+          speed: 0.20
+        })),
+        ...Array.from({ length: 4 }, (_, k) => ({
+          kind: 'filioque',
+          from: 1,
+          to: 2,
+          t: (k / 4 + 0.14) % 1,
+          speed: 0.19
+        })),
+        ...Array.from({ length: 4 }, (_, k) => ({
+          kind: 'return',
+          from: k % 2 === 0 ? 1 : 2,
+          to: 0,
+          t: (k / 4 + 0.3) % 1,
+          speed: 0.16
+        }))
+      ];
+
+      const sparks = [];
+
+      const pointer = {
+        x: cx,
+        y: cy + baseRadius * 1.45,
+        smoothX: cx,
+        smoothY: cy + baseRadius * 1.45,
+        insideWindow: false,
+        overUI: false,
+        cursorAlpha: 0,
+        down: false,
+        downTime: 0,
+        downX: 0,
+        downY: 0,
+        moved: false,
+        draggedOrb: -1
+      };
+
+      let heldStressButton = null;
+      let wheelHierarchyTarget = 0;
+      let dominantOrbIndex = 0;
+      let lastWheelTimestamp = 0;
+      let modalismHoldProgress = 0;
+      let tritheismStrain = 0;
+      let filamentSnapped = false;
+
+      let hoveredCreedOrb = -1;
+      let pinnedCreedOrb = -1;
+      let uiHoveredCreedOrb = -1;
+      let creedLingerTimer = 0;
+      let lastActiveCreedOrb = -1;
+      let scutumPinned = false;
+      let scutumAlpha = 0;
+
+      let communionLocked = false;
+      let communionPresence = 0;
+      let communionDwellSeconds = 0;
+
+      let simTime = 0;
+      let lastFrameTime = performance.now();
+
+      function spawnFractureSparks() {
+        if (sparks.length > 90) return;
+        for (let pair = 0; pair < 3; pair++) {
+          const a = orbs[pair];
+          const b = orbs[(pair + 1) % 3];
+          const mx = (a.x + b.x) * 0.5;
+          const my = (a.y + b.y) * 0.5;
+          for (let k = 0; k < 10; k++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = 28 + Math.random() * 88;
+            sparks.push({
+              x: mx + (Math.random() - 0.5) * 24,
+              y: my + (Math.random() - 0.5) * 24,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd,
+              life: 1.0,
+              rgb: HYPOSTASES_SPEC[pair].rgb
+            });
+          }
+        }
+      }
+
+      function getPerichoreticTarget(idx, t, openForGuest, bloom) {
+        const omega = 0.68;
+        const precession = t * 0.14;
+        const theta = omega * t + (idx * Math.PI * 2) / 3;
+
+        const rScale = baseRadius * (0.45 + 0.55 * bloom) * (1.0 + 0.11 * openForGuest);
+        const k1 = 0.72 + 0.06 * openForGuest;
+        const k2 = 0.27 * (1.0 - 0.35 * openForGuest);
+
+        const ux = k1 * Math.cos(theta) + k2 * Math.cos(2 * theta);
+        const uy = k1 * Math.sin(theta) - k2 * Math.sin(2 * theta);
+
+        const cosP = Math.cos(precession);
+        const sinP = Math.sin(precession);
+
+        return {
+          x: cx + (ux * cosP - uy * sinP) * rScale,
+          y: cy + (ux * sinP + uy * cosP) * rScale
+        };
+      }
+
+      // =========================================================================
+      // 5. INPUT HANDLERS
+      // =========================================================================
+      function nearestOrbIndex(px, py) {
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        for (let i = 0; i < 3; i++) {
+          const d = Math.hypot(px - orbs[i].x, py - orbs[i].y);
+          if (d < bestDist) {
+            bestDist = d;
+            bestIdx = i;
+          }
+        }
+        return { index: bestIdx, dist: bestDist };
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        pointer.insideWindow = true;
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.overUI = Boolean(
+          e.target && e.target.closest && e.target.closest('.ui-interactive, .zen-exit-pill, .exegesis-drawer, .drawer-backdrop.open, .prologue-veil:not(.dissolved)')
+        );
+        if (pointer.down && Math.hypot(e.clientX - pointer.downX, e.clientY - pointer.downY) > 6) {
+          pointer.moved = true;
+        }
+      });
+
+      canvas.addEventListener('pointerdown', (e) => {
+        dismissPrologue();
+        pointer.insideWindow = true;
+        pointer.overUI = false;
+        pointer.down = true;
+        pointer.downTime = performance.now();
+        pointer.downX = e.clientX;
+        pointer.downY = e.clientY;
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.moved = false;
+
+        const hit = nearestOrbIndex(e.clientX, e.clientY);
+        const grabRadius = Math.max(46, baseRadius * 0.34);
+        if (hit.dist <= grabRadius) {
+          pointer.draggedOrb = hit.index;
+          canvas.setPointerCapture(e.pointerId);
+        } else {
+          pointer.draggedOrb = -1;
+        }
+      });
+
+      function endPointerDrag(e) {
+        if (!pointer.down) return;
+        const clickDuration = performance.now() - pointer.downTime;
+
+        if (!pointer.moved && clickDuration < 320) {
+          const hit = nearestOrbIndex(pointer.x, pointer.y);
+          const distCenter = Math.hypot(pointer.x - cx, pointer.y - cy);
+
+          if (hit.dist <= 38) {
+            pinnedCreedOrb = pinnedCreedOrb === hit.index ? -1 : hit.index;
+            if (pinnedCreedOrb !== -1) communionLocked = false;
+            syncCreedPillButtons();
+          } else if (distCenter < baseRadius * 0.56) {
+            communionLocked = !communionLocked;
+            if (communionLocked) {
+              pinnedCreedOrb = -1;
+              syncCreedPillButtons();
+            }
+          } else {
+            pinnedCreedOrb = -1;
+            syncCreedPillButtons();
+            if (wheelHierarchyTarget > 0) wheelHierarchyTarget = 0;
+          }
+        }
+
+        pointer.down = false;
+        pointer.draggedOrb = -1;
+        if (e && e.pointerId !== undefined && canvas.hasPointerCapture(e.pointerId)) {
+          canvas.releasePointerCapture(e.pointerId);
+        }
+      }
+
+      canvas.addEventListener('pointerup', endPointerDrag);
+      canvas.addEventListener('pointercancel', endPointerDrag);
+      document.addEventListener('mouseleave', () => {
+        if (!pointer.down) pointer.insideWindow = false;
+      });
+
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        dismissPrologue();
+        const hit = nearestOrbIndex(e.clientX, e.clientY);
+        if (wheelHierarchyTarget < 0.15) {
+          dominantOrbIndex = hit.index;
+        }
+        const delta = Math.min(0.28, Math.max(0.06, Math.abs(e.deltaY) * 0.0024));
+        wheelHierarchyTarget = Math.min(1.0, wheelHierarchyTarget + delta);
+        lastWheelTimestamp = performance.now();
+      }, { passive: false });
+
+      function syncCreedPillButtons() {
+        const activeIdx = pinnedCreedOrb !== -1 ? pinnedCreedOrb : uiHoveredCreedOrb;
+        creedPills.forEach((btn, idx) => {
+          btn.classList.toggle('active', idx === activeIdx);
+        });
+        scutumToggleBtn.classList.toggle('active', scutumPinned);
+      }
+
+      creedPills.forEach((btn) => {
+        const idx = Number(btn.dataset.hypostasis);
+        btn.addEventListener('pointerenter', () => {
+          uiHoveredCreedOrb = idx;
+          syncCreedPillButtons();
+        });
+        btn.addEventListener('pointerleave', () => {
+          if (uiHoveredCreedOrb === idx) uiHoveredCreedOrb = -1;
+          syncCreedPillButtons();
+        });
+        btn.addEventListener('click', () => {
+          pinnedCreedOrb = pinnedCreedOrb === idx ? -1 : idx;
+          if (pinnedCreedOrb !== -1) communionLocked = false;
+          syncCreedPillButtons();
+        });
+      });
+
+      scutumToggleBtn.addEventListener('click', () => {
+        scutumPinned = !scutumPinned;
+        syncCreedPillButtons();
+      });
+
+      stressBtns.forEach((btn) => {
+        const mode = btn.dataset.stress;
+        const startHold = (e) => {
+          e.preventDefault();
+          heldStressButton = mode;
+          if (mode === 'subordinationism') dominantOrbIndex = 0;
+          btn.classList.add('holding');
+        };
+        const stopHold = () => {
+          if (heldStressButton === mode) heldStressButton = null;
+          btn.classList.remove('holding');
+        };
+        btn.addEventListener('pointerdown', startHold);
+        btn.addEventListener('pointerup', stopHold);
+        btn.addEventListener('pointerleave', stopHold);
+        btn.addEventListener('pointercancel', stopHold);
+      });
+
+      function setDrawer(open) {
+        drawerBackdrop.classList.toggle('open', open);
+        exegesisDrawer.classList.toggle('open', open);
+      }
+      infoBtn.addEventListener('click', () => setDrawer(true));
+      drawerCloseBtn.addEventListener('click', () => setDrawer(false));
+      drawerBackdrop.addEventListener('click', () => setDrawer(false));
+
+      window.addEventListener('keydown', (e) => {
+        dismissPrologue();
+        if (e.key === 'Escape') {
+          if (exegesisDrawer.classList.contains('open')) {
+            setDrawer(false);
+          } else if (zenMode) {
+            toggleZenMode(false);
+          }
+        } else if (e.code === 'Space' && !exegesisDrawer.classList.contains('open')) {
+          e.preventDefault();
+          toggleZenMode();
+        }
+      });
+
+      // =========================================================================
+      // 6. SIMULATION UPDATE LOOP
+      // =========================================================================
+      let activeHeresy = null;
+      let displayedCreedOrb = -1;
+
+      function updateSimulation(now) {
+        const rawDt = (now - lastFrameTime) * 0.001;
+        lastFrameTime = now;
+        const dt = Math.min(rawDt, 0.05);
+
+        introBloom = Math.min(1, introBloom + dt * 0.42);
+
+        const targetCursorX = communionLocked ? cx : pointer.x;
+        const targetCursorY = communionLocked ? cy + baseRadius * 0.14 : pointer.y;
+        pointer.smoothX += (targetCursorX - pointer.smoothX) * Math.min(1, dt * 15);
+        pointer.smoothY += (targetCursorY - pointer.smoothY) * Math.min(1, dt * 15);
+
+        const showCanvasCursor = ((pointer.insideWindow && !pointer.overUI) || communionLocked) && prologueDismissed;
+        pointer.cursorAlpha += ((showCanvasCursor ? 1 : 0) - pointer.cursorAlpha) * Math.min(1, dt * 12);
+
+        if (wheelHierarchyTarget > 0 && now - lastWheelTimestamp > 1750 && heldStressButton !== 'subordinationism') {
+          wheelHierarchyTarget = Math.max(0, wheelHierarchyTarget - dt * 0.65);
+        }
+
+        // 1. Detect Heresy & Elastic Tension
+        let detectedHeresy = heldStressButton;
+        let inwardPullFactor = 0;
+
+        if (!detectedHeresy && pointer.draggedOrb !== -1) {
+          const dragDistCenter = Math.hypot(pointer.x - cx, pointer.y - cy);
+
+          if (dragDistCenter < baseRadius * 0.56) {
+            inwardPullFactor = 1 - dragDistCenter / (baseRadius * 0.56);
+          }
+
+          if (dragDistCenter < baseRadius * 0.36) {
+            modalismHoldProgress = Math.min(1, modalismHoldProgress + dt * 4.2);
+            if (modalismHoldProgress > 0.28) detectedHeresy = 'modalism';
+          } else {
+            modalismHoldProgress = Math.max(0, modalismHoldProgress - dt * 4.0);
+          }
+
+          if (dragDistCenter > baseRadius * 0.95) {
+            tritheismStrain = Math.min(1, (dragDistCenter - baseRadius * 0.95) / (baseRadius * 0.53));
+          } else {
+            tritheismStrain = Math.max(0, tritheismStrain - dt * 5);
+          }
+
+          if (dragDistCenter > baseRadius * 1.48) {
+            detectedHeresy = 'tritheism';
+          }
+        } else {
+          tritheismStrain = heldStressButton === 'tritheism' ? 1 : Math.max(0, tritheismStrain - dt * 4);
+          if (heldStressButton === 'modalism') {
+            modalismHoldProgress = Math.min(1, modalismHoldProgress + dt * 4.2);
+          } else {
+            modalismHoldProgress = Math.max(0, modalismHoldProgress - dt * 3.5);
+          }
+        }
+
+        if (!detectedHeresy && wheelHierarchyTarget > 0.38) {
+          detectedHeresy = 'subordinationism';
+        }
+
+        if (detectedHeresy === 'tritheism' && !filamentSnapped) {
+          filamentSnapped = true;
+          spawnFractureSparks();
+        } else if (detectedHeresy !== 'tritheism') {
+          filamentSnapped = false;
+        }
+
+        activeHeresy = detectedHeresy;
+
+        // 2. Detect Layer 2 (Nicene Creed + Scutum Fidei) vs Layer 3 (Sanctuary Communion)
+        const guestDistCenter = Math.hypot(pointer.smoothX - cx, pointer.smoothY - cy);
+        const hitOrb = nearestOrbIndex(pointer.x, pointer.y);
+
+        const isCanvasHoveringOrb =
+          prologueDismissed &&
+          !activeHeresy &&
+          !communionLocked &&
+          pointer.insideWindow &&
+          !pointer.overUI &&
+          !pointer.down &&
+          hitOrb.dist <= Math.max(40, baseRadius * 0.26) &&
+          guestDistCenter >= baseRadius * 0.44;
+
+        if (isCanvasHoveringOrb) {
+          hoveredCreedOrb = hitOrb.index;
+          lastActiveCreedOrb = hitOrb.index;
+          creedLingerTimer = 0.85;
+        } else {
+          hoveredCreedOrb = -1;
+          creedLingerTimer = Math.max(0, creedLingerTimer - dt);
+        }
+
+        const guestInSanctuary =
+          prologueDismissed &&
+          !activeHeresy &&
+          pointer.draggedOrb === -1 &&
+          hoveredCreedOrb === -1 &&
+          uiHoveredCreedOrb === -1 &&
+          (communionLocked || (pointer.insideWindow && !pointer.overUI && guestDistCenter < baseRadius * 0.56));
+
+        if (guestInSanctuary) {
+          communionPresence = Math.min(1, communionPresence + dt * 2.2);
+          communionDwellSeconds = Math.min(8, communionDwellSeconds + dt);
+          creedLingerTimer = 0;
+        } else {
+          communionPresence = Math.max(0, communionPresence - dt * 1.5);
+          communionDwellSeconds = Math.max(0, communionDwellSeconds - dt * 1.8);
+        }
+
+        if (activeHeresy || communionPresence > 0.25) {
+          displayedCreedOrb = -1;
+        } else if (uiHoveredCreedOrb !== -1) {
+          displayedCreedOrb = uiHoveredCreedOrb;
+        } else if (pinnedCreedOrb !== -1) {
+          displayedCreedOrb = pinnedCreedOrb;
+        } else if (hoveredCreedOrb !== -1) {
+          displayedCreedOrb = hoveredCreedOrb;
+        } else if (creedLingerTimer > 0) {
+          displayedCreedOrb = lastActiveCreedOrb;
+        } else {
+          displayedCreedOrb = -1;
+        }
+
+        const wantScutum = !activeHeresy && (scutumPinned || displayedCreedOrb !== -1);
+        scutumAlpha += ((wantScutum ? 1 : 0) - scutumAlpha) * Math.min(1, dt * 5.5);
+
+        let timeScale = 1.0;
+        if (activeHeresy === 'modalism') {
+          timeScale = 0.03;
+        } else if (hoveredCreedOrb !== -1) {
+          timeScale = 0.26;
+        }
+        simTime += dt * timeScale;
+
+        // 3. Update 3 Luminous Hypostases Physics
+        for (let i = 0; i < 3; i++) {
+          const orb = orbs[i];
+          let target = getPerichoreticTarget(i, simTime, communionPresence, introBloom);
+
+          if (inwardPullFactor > 0 && !activeHeresy) {
+            target.x = target.x * (1 - inwardPullFactor * 0.72) + cx * (inwardPullFactor * 0.72);
+            target.y = target.y * (1 - inwardPullFactor * 0.72) + cy * (inwardPullFactor * 0.72);
+          }
+
+          let targetScale = 0.75 + 0.25 * introBloom;
+          let targetBrightness = 0.45 + 0.55 * introBloom;
+
+          if (displayedCreedOrb !== -1 && !activeHeresy) {
+            if (i === displayedCreedOrb) {
+              targetScale = 1.22;
+              targetBrightness = 1.26;
+            } else {
+              targetScale = 0.94;
+              targetBrightness = 0.70;
+            }
+          }
+
+          let springK = 15.0;
+          let damping = 0.86;
+
+          if (activeHeresy === 'modalism') {
+            target = { x: cx, y: cy };
+            targetScale = 0.82;
+            targetBrightness = 0.65;
+            springK = 25.0;
+            damping = 0.78;
+          } else if (activeHeresy === 'tritheism') {
+            if (pointer.draggedOrb === i) {
+              target = { x: pointer.x, y: pointer.y };
+              springK = 26.0;
+            } else {
+              const curAngle = Math.atan2(orb.y - cy, orb.x - cx);
+              const pullDist = baseRadius * 1.98;
+              target = {
+                x: cx + Math.cos(curAngle) * pullDist,
+                y: cy + Math.sin(curAngle) * pullDist
+              };
+              springK = 12.5;
+            }
+            targetScale = 0.84;
+            targetBrightness = 0.27;
+          } else if (activeHeresy === 'subordinationism') {
+            const strength = heldStressButton === 'subordinationism' ? 1.0 : wheelHierarchyTarget;
+            if (i === dominantOrbIndex) {
+              target = {
+                x: cx + Math.cos(simTime * 0.9) * baseRadius * 0.14,
+                y: cy + Math.sin(simTime * 0.9) * baseRadius * 0.14
+              };
+              targetScale = 1.0 + 1.38 * strength;
+              targetBrightness = 1.25;
+            } else {
+              const subAng = simTime * 4.4 + i * 2.3;
+              const jitterX = (Math.random() - 0.5) * 24 * strength;
+              const jitterY = (Math.random() - 0.5) * 24 * strength;
+              target = {
+                x: orbs[dominantOrbIndex].x + Math.cos(subAng) * baseRadius * 1.18 + jitterX,
+                y: orbs[dominantOrbIndex].y + Math.sin(subAng) * baseRadius * 0.78 + jitterY
+              };
+              targetScale = Math.max(0.36, 1.0 - 0.62 * strength);
+              targetBrightness = 0.46;
+            }
+          } else if (pointer.draggedOrb === i) {
+            target = {
+              x: cx + (pointer.x - cx) * 0.92,
+              y: cy + (pointer.y - cy) * 0.92
+            };
+            springK = 28.0;
+          }
+
+          const ax = (target.x - orb.x) * springK;
+          const ay = (target.y - orb.y) * springK;
+          orb.vx = (orb.vx + ax * dt) * Math.pow(damping, dt * 60);
+          orb.vy = (orb.vy + ay * dt) * Math.pow(damping, dt * 60);
+          orb.x += orb.vx * dt;
+          orb.y += orb.vy * dt;
+
+          orb.scale += (targetScale - orb.scale) * Math.min(1, dt * 8);
+          orb.brightness += (targetBrightness - orb.brightness) * Math.min(1, dt * 7);
+
+          if (activeHeresy === 'modalism' && modalismHoldProgress > 0.55) {
+            if (orb.trail.length > 0) orb.trail.splice(0, 4);
+          } else {
+            orb.trail.push({ x: orb.x, y: orb.y });
+            const maxTrail = activeHeresy === 'tritheism' ? 24 : 80;
+            while (orb.trail.length > maxTrail) orb.trail.shift();
+          }
+        }
+
+        originStreams.forEach((p) => {
+          p.t = (p.t + dt * p.speed * (activeHeresy ? 0.12 : 1.0)) % 1;
+        });
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx * dt;
+          s.y += s.vy * dt;
+          s.vx *= 0.96;
+          s.vy *= 0.96;
+          s.life -= dt * 0.95;
+          if (s.life <= 0) sparks.splice(i, 1);
+        }
+
+        const avgDist = (
+          Math.hypot(orbs[0].x - orbs[1].x, orbs[0].y - orbs[1].y) +
+          Math.hypot(orbs[1].x - orbs[2].x, orbs[1].y - orbs[2].y) +
+          Math.hypot(orbs[2].x - orbs[0].x, orbs[2].y - orbs[0].y)
+        ) / 3;
+        const idealDist = baseRadius * 1.24;
+        const distHarmony = Math.max(0, 1 - Math.abs(avgDist - idealDist) / (baseRadius * 1.1));
+        const harmonyFactor = activeHeresy ? 0.05 : Math.max(0.25, distHarmony) * introBloom;
+
+        updateDOMOverlays();
+        return harmonyFactor;
+      }
+
+      function updateDOMOverlays() {
+        // Gently yield Left Rail during Layer 3 Sanctuary Communion so West Node has 100% open space
+        leftRail.classList.toggle('yield-sanctuary', communionPresence > 0.28);
+
+        if (activeHeresy) {
+          const info = HERESY_CONTENT[activeHeresy];
+          heresyTag.textContent = info.tag;
+          heresyQuote.textContent = info.quote;
+          heresySub.textContent = info.sub;
+          heresyBanner.classList.add('visible');
+
+          statePill.className = 'state-pill heresy';
+          stateText.textContent = info.pill;
+        } else {
+          heresyBanner.classList.remove('visible');
+          if (communionPresence > 0.35) {
+            statePill.className = 'state-pill communion';
+            stateText.textContent = communionLocked
+              ? '經世三一 · 已駐留席前默想（輕點中心可釋放）'
+              : '經世三一 · 受邀進入神聖團契（Imago Trinitatis）';
+          } else if (displayedCreedOrb !== -1) {
+            const spec = HYPOSTASES_SPEC[displayedCreedOrb];
+            statePill.className = 'state-pill creed';
+            stateText.textContent = `大公信經錨定 · 《尼西亞信經》${spec.name}宣信 & 三一盾圖`;
+          } else if (scutumPinned) {
+            statePill.className = 'state-pill creed';
+            stateText.textContent = '三一盾圖顯影 · Scutum Fidei (IS / IS NOT / GOD)';
+          } else {
+            statePill.className = 'state-pill';
+            stateText.textContent = '內在三一 · 正統互滲互存（Homoousios）';
+          }
+        }
+
+        // Single Hypostasis Engraved Nicene Creed Inscription (Centered, clear of Left Rail)
+        if (displayedCreedOrb !== -1 && !activeHeresy && communionPresence < 0.25) {
+          const spec = HYPOSTASES_SPEC[displayedCreedOrb];
+          creedCardHeader.textContent = spec.creedTitle;
+          creedCardHeader.style.color = spec.accentHex;
+          creedCardBody.textContent = spec.creedText;
+          creedCard.style.setProperty('--creed-accent', spec.accentHex);
+          creedCard.classList.add('visible');
+        } else {
+          creedCard.classList.remove('visible');
+        }
+
+        // Economic Trinity 4-Dimensional Borderless Inscriptions
+        nodeNorth.classList.toggle('revealed', communionDwellSeconds > 0.35);
+        nodeWest.classList.toggle('revealed', communionDwellSeconds > 1.15);
+        nodeEast.classList.toggle('revealed', communionDwellSeconds > 1.95);
+        nodeSouth.classList.toggle('revealed', communionDwellSeconds > 2.75);
+
+        if (activeHeresy) {
+          guideWhisper.style.opacity = '0';
+        } else if (communionPresence > 0.4) {
+          guideWhisper.style.opacity = '0.80';
+          guideWhisper.style.color = 'rgba(235, 211, 160, 0.76)';
+          guideWhisper.textContent = communionLocked
+            ? '✦ 已落座於魯布廖夫聖餐席前 · 再次輕點中心可恢復自由游標'
+            : '✦ 游標被光芒點亮而不被吞噬 · 輕點中心可駐留閱讀信經與教父銘文';
+        } else if (displayedCreedOrb !== -1) {
+          guideWhisper.style.opacity = '0.78';
+          guideWhisper.style.color = 'rgba(216, 198, 255, 0.74)';
+          guideWhisper.textContent = pinnedCreedOrb !== -1
+            ? '✦ 已固定位格信經與三一盾圖 · 再次點擊光體或空白處可釋放'
+            : '✦ 輕點光體可固定信經與三一盾圖 · 移入中心空席進入團契';
+        } else {
+          guideWhisper.style.opacity = '0.68';
+          guideWhisper.style.color = 'rgba(188, 196, 216, 0.46)';
+          guideWhisper.textContent = '懸停光體顯影《尼西亞信經》與三一盾圖 · 移入中心空席進入團契 · 按空白鍵切換靜觀錄屏模式';
+        }
+      }
+
+      // =========================================================================
+      // 7. SACRED LIGHT & SCUTUM FIDEI RENDERING PIPELINE
+      // =========================================================================
+      function render(harmonyFactor) {
+        ctx.globalCompositeOperation = 'source-over';
+
+        // 1. Deep Nocturnal Obsidian-Indigo Ground
+        const bgGrad = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.max(width, height) * 0.72);
+        bgGrad.addColorStop(0, activeHeresy === 'tritheism' ? '#06070c' : '#0d1022');
+        bgGrad.addColorStop(0.55, '#070812');
+        bgGrad.addColorStop(1, '#040509');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        if (grainPattern) {
+          ctx.fillStyle = grainPattern;
+          ctx.fillRect(0, 0, width, height);
+        }
+
+        // 2. Celestial Dust Motes
+        const pxOffset = (pointer.smoothX - cx) * -0.018;
+        const pyOffset = (pointer.smoothY - cy) * -0.018;
+        dustMotes.forEach((m) => {
+          m.ry = (m.ry - m.speed * 0.016 + 1) % 1;
+          const x = m.rx * width + pxOffset;
+          const y = m.ry * height + pyOffset;
+          const twinkle = 0.65 + 0.35 * Math.sin(simTime * 1.6 + m.phase);
+          ctx.fillStyle = `rgba(235, 222, 195, ${(m.alpha * twinkle).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(x, y, m.size, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 3. Sacred Architectural Rings & Rublev's Open Seat
+        drawSacredGeometry(harmonyFactor);
+
+        // 4. Shared Homoousios Core Glow
+        ctx.globalCompositeOperation = 'lighter';
+        const centroidX = (orbs[0].x + orbs[1].x + orbs[2].x) / 3;
+        const centroidY = (orbs[0].y + orbs[1].y + orbs[2].y) / 3;
+
+        if (activeHeresy !== 'tritheism') {
+          const coreRadius = baseRadius * (1.36 + 0.25 * communionPresence);
+          const coreAlpha = activeHeresy === 'modalism'
+            ? 0.08
+            : (0.14 + 0.11 * communionPresence) * harmonyFactor;
+          const homoGrad = ctx.createRadialGradient(centroidX, centroidY, 0, centroidX, centroidY, coreRadius);
+          homoGrad.addColorStop(0, `rgba(255, 249, 238, ${(coreAlpha * 1.18).toFixed(3)})`);
+          homoGrad.addColorStop(0.36, `rgba(242, 210, 156, ${(coreAlpha * 0.62).toFixed(3)})`);
+          homoGrad.addColorStop(0.68, `rgba(176, 138, 242, ${(coreAlpha * 0.26).toFixed(3)})`);
+          homoGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = homoGrad;
+          ctx.beginPath();
+          ctx.arc(centroidX, centroidY, coreRadius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 5. Relations of Origin Filaments & Directional Streams
+        drawOriginFilaments(centroidX, centroidY, harmonyFactor);
+
+        // 6. Seamless Multi-Layer Silk Light Ribbons
+        drawSilkOrbTrails();
+
+        // 7. Subtle Athanasian Scutum Fidei Topology (English: IS / IS NOT / GOD)
+        if (scutumAlpha > 0.015 && !activeHeresy) {
+          ctx.globalCompositeOperation = 'source-over';
+          drawScutumFidei(centroidX, centroidY, scutumAlpha);
+          ctx.globalCompositeOperation = 'lighter';
+        }
+
+        // 8. Three Luminous Hypostases with Micro-Halo Idiomata
+        drawHypostases();
+
+        // 9. Fracture Sparks
+        sparks.forEach((s) => {
+          ctx.fillStyle = `rgba(${s.rgb[0]}, ${s.rgb[1]}, ${s.rgb[2]}, ${(s.life * 0.85).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, 1.8 * s.life, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 10. Creaturely Cursor & Illumination by Grace
+        ctx.globalCompositeOperation = 'source-over';
+        drawCreaturelyCursor();
+      }
+
+      function drawSacredGeometry(harmonyFactor) {
+        ctx.save();
+        const outerR = baseRadius * 1.38;
+        const innerR = baseRadius * 0.60;
+
+        if (activeHeresy === 'subordinationism') {
+          for (let k = 0; k < 2; k++) {
+            const jx = (Math.random() - 0.5) * 6;
+            const jy = (Math.random() - 0.5) * 6;
+            ctx.strokeStyle = `rgba(232, 137, 118, ${0.15 - k * 0.05})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.ellipse(
+              cx + jx,
+              cy + jy,
+              baseRadius * (1.22 + k * 0.22),
+              baseRadius * (0.82 + k * 0.16),
+              simTime * 0.7,
+              0,
+              Math.PI * 2
+            );
+            ctx.stroke();
+          }
+          ctx.restore();
+          return;
+        }
+
+        if (activeHeresy === 'modalism') {
+          ctx.strokeStyle = 'rgba(200, 205, 220, 0.12)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(cx, cy, baseRadius * 0.22 * (1 - modalismHoldProgress * 0.6), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+          return;
+        }
+
+        ctx.strokeStyle = `rgba(235, 211, 160, ${(0.065 * harmonyFactor).toFixed(3)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const gapHalfAngle = 0.42;
+        const startAng = Math.PI * 0.5 + gapHalfAngle;
+        const endAng = Math.PI * 2.5 - gapHalfAngle;
+
+        ctx.strokeStyle = communionPresence > 0.05
+          ? `rgba(245, 216, 158, ${(0.16 + 0.28 * communionPresence).toFixed(3)})`
+          : `rgba(235, 211, 160, ${(0.11 * harmonyFactor).toFixed(3)})`;
+        ctx.lineWidth = 1 + communionPresence * 0.6;
+        ctx.beginPath();
+        ctx.arc(cx, cy, innerR, startAng, endAng);
+        ctx.stroke();
+
+        if (communionDwellSeconds > 0.05) {
+          const progress = Math.min(1, communionDwellSeconds / 2.8);
+          ctx.strokeStyle = `rgba(255, 236, 190, ${(0.40 * communionPresence).toFixed(3)})`;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(cx, cy, innerR + 5, -Math.PI * 0.5, -Math.PI * 0.5 + Math.PI * 2 * progress);
+          ctx.stroke();
+        }
+
+        if (!activeHeresy) {
+          const leftGateX = cx + Math.cos(startAng) * innerR;
+          const leftGateY = cy + Math.sin(startAng) * innerR;
+          const rightGateX = cx + Math.cos(endAng) * innerR;
+          const rightGateY = cy + Math.sin(endAng) * innerR;
+
+          ctx.fillStyle = `rgba(235, 211, 160, ${(0.36 + 0.4 * communionPresence).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(leftGateX, leftGateY, 2.2, 0, Math.PI * 2);
+          ctx.arc(rightGateX, rightGateY, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.font = '10.5px "Cormorant Garamond", "Songti TC", serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = `rgba(235, 211, 160, ${(0.34 + 0.42 * communionPresence).toFixed(3)})`;
+          ctx.fillText('受邀之席 · Locus Invitatus', cx, cy + innerR + 16);
+        }
+
+        ctx.restore();
+      }
+
+      function drawOriginFilaments(gx, gy, harmonyFactor) {
+        if (activeHeresy === 'tritheism' || activeHeresy === 'modalism') return;
+
+        for (let i = 0; i < 3; i++) {
+          const a = orbs[i];
+          const b = orbs[(i + 1) % 3];
+          const pairDist = Math.hypot(a.x - b.x, a.y - b.y);
+          const stretchFade = Math.max(0, 1 - pairDist / (baseRadius * 2.45));
+          if (stretchFade <= 0.02) continue;
+
+          const vibX = tritheismStrain > 0.05 ? (Math.random() - 0.5) * 14 * tritheismStrain : 0;
+          const vibY = tritheismStrain > 0.05 ? (Math.random() - 0.5) * 14 * tritheismStrain : 0;
+
+          const midX = (a.x + b.x) * 0.5;
+          const midY = (a.y + b.y) * 0.5;
+          const bow = 0.52 * (1 - tritheismStrain * 0.85);
+          const ctrlX = midX + (gx - midX) * bow + vibX;
+          const ctrlY = midY + (gy - midY) * bow + vibY;
+
+          const grad = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+          const alpha = (0.24 * stretchFade * harmonyFactor + 0.05).toFixed(3);
+          const midColor = tritheismStrain > 0.25
+            ? `rgba(232, 146, 124, ${(Number(alpha) * 1.4).toFixed(3)})`
+            : `rgba(255, 244, 224, ${(Number(alpha) * 1.25).toFixed(3)})`;
+
+          grad.addColorStop(0, `rgba(${a.spec.rgb.join(',')}, ${alpha})`);
+          grad.addColorStop(0.5, midColor);
+          grad.addColorStop(1, `rgba(${b.spec.rgb.join(',')}, ${alpha})`);
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = Math.max(0.65, 1.35 - tritheismStrain * 0.65);
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.quadraticCurveTo(ctrlX, ctrlY, b.x, b.y);
+          ctx.stroke();
+        }
+
+        originStreams.forEach((p) => {
+          const src = orbs[p.from];
+          const dst = orbs[p.to];
+          const midX = (src.x + dst.x) * 0.5;
+          const midY = (src.y + dst.y) * 0.5;
+          const bow = 0.52 * (1 - tritheismStrain * 0.85);
+          const ctrlX = midX + (gx - midX) * bow;
+          const ctrlY = midY + (gy - midY) * bow;
+
+          const u = 1 - p.t;
+          const px = u * u * src.x + 2 * u * p.t * ctrlX + p.t * p.t * dst.x;
+          const py = u * u * src.y + 2 * u * p.t * ctrlY + p.t * p.t * dst.y;
+          const env = Math.sin(p.t * Math.PI);
+
+          if (p.kind === 'generation') {
+            const r = Math.round(248 - 54 * p.t);
+            const g = Math.round(224 - 72 * p.t);
+            const b = Math.round(168 + 87 * p.t);
+            ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(0.68 * env * harmonyFactor).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.kind === 'procession') {
+            const mistR = 5.4;
+            const mg = ctx.createRadialGradient(px, py, 0, px, py, mistR);
+            const r = Math.round(240 - 130 * p.t);
+            const g = Math.round(218 + 11 * p.t);
+            const b = Math.round(154 + 41 * p.t);
+            mg.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${(0.42 * env * harmonyFactor).toFixed(3)})`);
+            mg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = mg;
+            ctx.beginPath();
+            ctx.arc(px, py, mistR, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.kind === 'filioque') {
+            ctx.fillStyle = `rgba(164, 196, 238, ${(0.38 * env * harmonyFactor).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(px, py, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = `rgba(255, 246, 232, ${(0.24 * env * harmonyFactor).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(px, py, 1.3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+      }
+
+      function drawScutumFidei(gx, gy, alpha) {
+        ctx.save();
+
+        // 1. Outer Perimeter Arcs: "IS NOT"
+        for (let i = 0; i < 3; i++) {
+          const a = orbs[i];
+          const b = orbs[(i + 1) % 3];
+          const midX = (a.x + b.x) * 0.5;
+          const midY = (a.y + b.y) * 0.5;
+
+          const dx = midX - gx;
+          const dy = midY - gy;
+          const ctrlX = midX + dx * 0.36;
+          const ctrlY = midY + dy * 0.36;
+
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = `rgba(226, 198, 178, ${(0.28 * alpha).toFixed(3)})`;
+          ctx.lineWidth = 1.05;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.quadraticCurveTo(ctrlX, ctrlY, b.x, b.y);
+          ctx.stroke();
+          ctx.restore();
+
+          const labelX = 0.25 * a.x + 0.5 * ctrlX + 0.25 * b.x;
+          const labelY = 0.25 * a.y + 0.5 * ctrlY + 0.25 * b.y;
+
+          drawTopologyBadge(labelX, labelY, 'IS NOT', alpha, false, false);
+        }
+
+        // 2. Inner Radial Spokes: "IS"
+        for (let i = 0; i < 3; i++) {
+          const orb = orbs[i];
+          const isFocused = displayedCreedOrb === i;
+          const vx = orb.x - gx;
+          const vy = orb.y - gy;
+          const len = Math.hypot(vx, vy) || 1;
+          const ux = vx / len;
+          const uy = vy / len;
+
+          const startR = 22;
+          const endR = Math.max(startR + 6, len - Math.max(18, baseRadius * 0.14));
+
+          if (endR > startR + 8) {
+            ctx.strokeStyle = isFocused
+              ? `rgba(252, 232, 186, ${(0.62 * alpha).toFixed(3)})`
+              : `rgba(235, 211, 160, ${(0.34 * alpha).toFixed(3)})`;
+            ctx.lineWidth = isFocused ? 1.35 : 1.0;
+            ctx.beginPath();
+            ctx.moveTo(gx + ux * startR, gy + uy * startR);
+            ctx.lineTo(gx + ux * endR, gy + uy * endR);
+            ctx.stroke();
+          }
+
+          const spokeMidR = (startR + endR) * 0.52;
+          drawTopologyBadge(gx + ux * spokeMidR, gy + uy * spokeMidR, 'IS', alpha, true, isFocused);
+        }
+
+        // 3. Central "GOD" Medallion
+        const godR = 19;
+        const godBg = ctx.createRadialGradient(gx, gy, 2, gx, gy, godR * 1.45);
+        godBg.addColorStop(0, `rgba(10, 12, 22, ${(0.86 * alpha).toFixed(3)})`);
+        godBg.addColorStop(0.75, `rgba(10, 12, 22, ${(0.55 * alpha).toFixed(3)})`);
+        godBg.addColorStop(1, 'rgba(10, 12, 22, 0)');
+        ctx.fillStyle = godBg;
+        ctx.beginPath();
+        ctx.arc(gx, gy, godR * 1.45, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = `rgba(245, 222, 172, ${(0.52 * alpha).toFixed(3)})`;
+        ctx.lineWidth = 1.15;
+        ctx.beginPath();
+        ctx.arc(gx, gy, godR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.font = '600 10.5px "Cormorant Garamond", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = `rgba(255, 248, 232, ${(0.95 * alpha).toFixed(3)})`;
+        ctx.fillText('GOD', gx, gy + 0.5);
+
+        ctx.restore();
+      }
+
+      function drawTopologyBadge(x, y, text, alpha, isAffirmative, isHighlighted) {
+        const padX = isAffirmative ? 11 : 22;
+        const bgGrad = ctx.createRadialGradient(x, y, 2, x, y, padX);
+        bgGrad.addColorStop(0, `rgba(6, 8, 15, ${(0.86 * alpha).toFixed(3)})`);
+        bgGrad.addColorStop(1, 'rgba(6, 8, 15, 0)');
+        ctx.fillStyle = bgGrad;
+        ctx.beginPath();
+        ctx.arc(x, y, padX, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = isAffirmative
+          ? '600 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+          : '500 8.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        if (isAffirmative) {
+          ctx.fillStyle = isHighlighted
+            ? `rgba(255, 238, 192, ${(0.98 * alpha).toFixed(3)})`
+            : `rgba(242, 216, 166, ${(0.86 * alpha).toFixed(3)})`;
+        } else {
+          ctx.fillStyle = `rgba(228, 192, 184, ${(0.78 * alpha).toFixed(3)})`;
+        }
+        ctx.fillText(text, x, y);
+      }
+
+      function strokeSmoothSubPath(pts, startIndex, widthPx, strokeStyle) {
+        const n = pts.length;
+        if (n - startIndex < 3) return;
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = widthPx;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(pts[startIndex].x, pts[startIndex].y);
+        for (let i = startIndex + 1; i < n - 1; i++) {
+          const xc = (pts[i].x + pts[i + 1].x) * 0.5;
+          const yc = (pts[i].y + pts[i + 1].y) * 0.5;
+          ctx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc);
+        }
+        ctx.lineTo(pts[n - 1].x, pts[n - 1].y);
+        ctx.stroke();
+      }
+
+      function drawSilkOrbTrails() {
+        orbs.forEach((orb) => {
+          const pts = orb.trail;
+          const n = pts.length;
+          if (n < 4) return;
+          const [r, g, b] = activeHeresy === 'modalism' ? [210, 214, 224] : orb.spec.rgb;
+          const lum = orb.brightness;
+          const sc = orb.scale;
+
+          const tail = pts[0];
+          const head = pts[n - 1];
+          const grad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
+          grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0)`);
+          grad.addColorStop(0.55, `rgba(${r}, ${g}, ${b}, ${(0.12 * lum).toFixed(3)})`);
+          grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, ${(0.30 * lum).toFixed(3)})`);
+
+          strokeSmoothSubPath(pts, 0, 7.6 * sc, grad);
+          strokeSmoothSubPath(pts, Math.floor(n * 0.42), 3.6 * sc, `rgba(${r}, ${g}, ${b}, ${(0.17 * lum).toFixed(3)})`);
+          strokeSmoothSubPath(pts, Math.floor(n * 0.72), 1.6 * sc, `rgba(255, 250, 244, ${(0.28 * lum).toFixed(3)})`);
+        });
+      }
+
+      function drawHypostases() {
+        if (activeHeresy === 'modalism' && modalismHoldProgress > 0.72) {
+          const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 34);
+          g.addColorStop(0, 'rgba(235, 238, 245, 0.92)');
+          g.addColorStop(0.32, 'rgba(175, 180, 195, 0.35)');
+          g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+          ctx.fill();
+          return;
+        }
+
+        orbs.forEach((orb, idx) => {
+          const [r, g, b] = activeHeresy === 'modalism' ? [210, 214, 225] : orb.spec.rgb;
+          const [ar, ag, ab] = activeHeresy === 'modalism' ? [185, 190, 205] : orb.spec.auraRgb;
+          const [cr, cg, cb] = orb.spec.coreRgb;
+
+          const pulse = 1 + 0.055 * Math.sin(simTime * 2.6 + idx * 2.1);
+          const rad = Math.max(9.5, baseRadius * 0.084) * orb.scale * pulse;
+          const lum = orb.brightness;
+
+          const auraR = rad * 5.4;
+          const aura = ctx.createRadialGradient(orb.x, orb.y, 0, orb.x, orb.y, auraR);
+          aura.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${(0.30 * lum).toFixed(3)})`);
+          aura.addColorStop(0.40, `rgba(${ar}, ${ag}, ${ab}, ${(0.12 * lum).toFixed(3)})`);
+          aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = aura;
+          ctx.beginPath();
+          ctx.arc(orb.x, orb.y, auraR, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (!activeHeresy) {
+            if (idx === 0) {
+              const fountainR = rad * (2.2 + 0.25 * Math.sin(simTime * 1.8));
+              ctx.strokeStyle = `rgba(248, 220, 158, ${(0.22 * lum).toFixed(3)})`;
+              ctx.lineWidth = 1.0;
+              ctx.beginPath();
+              ctx.arc(orb.x, orb.y, fountainR, 0, Math.PI * 2);
+              ctx.stroke();
+            } else if (idx === 1) {
+              ctx.save();
+              ctx.translate(orb.x, orb.y);
+              const flareLen = rad * 2.55;
+              const flareGradH = ctx.createLinearGradient(-flareLen, 0, flareLen, 0);
+              flareGradH.addColorStop(0, 'rgba(200, 158, 255, 0)');
+              flareGradH.addColorStop(0.5, `rgba(248, 236, 255, ${(0.52 * lum).toFixed(3)})`);
+              flareGradH.addColorStop(1, 'rgba(200, 158, 255, 0)');
+              ctx.strokeStyle = flareGradH;
+              ctx.lineWidth = 1.15;
+              ctx.beginPath();
+              ctx.moveTo(-flareLen, 0);
+              ctx.lineTo(flareLen, 0);
+              ctx.stroke();
+
+              const flareGradV = ctx.createLinearGradient(0, -flareLen * 1.12, 0, flareLen * 1.12);
+              flareGradV.addColorStop(0, 'rgba(200, 158, 255, 0)');
+              flareGradV.addColorStop(0.5, `rgba(248, 236, 255, ${(0.56 * lum).toFixed(3)})`);
+              flareGradV.addColorStop(1, 'rgba(200, 158, 255, 0)');
+              ctx.strokeStyle = flareGradV;
+              ctx.beginPath();
+              ctx.moveTo(0, -flareLen * 1.12);
+              ctx.lineTo(0, flareLen * 1.12);
+              ctx.stroke();
+              ctx.restore();
+            } else if (idx === 2) {
+              for (let w = 0; w < 3; w++) {
+                const wAng = simTime * 1.9 + (w * Math.PI * 2) / 3;
+                const wx = orb.x + Math.cos(wAng) * rad * 1.15;
+                const wy = orb.y + Math.sin(wAng) * rad * 1.15;
+                const wg = ctx.createRadialGradient(wx, wy, 0, wx, wy, rad * 1.25);
+                wg.addColorStop(0, `rgba(130, 245, 214, ${(0.22 * lum).toFixed(3)})`);
+                wg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                ctx.fillStyle = wg;
+                ctx.beginPath();
+                ctx.arc(wx, wy, rad * 1.25, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          }
+
+          const coreGrad = ctx.createRadialGradient(orb.x, orb.y, 0, orb.x, orb.y, rad * 1.68);
+          coreGrad.addColorStop(0, `rgba(${cr}, ${cg}, ${cb}, ${Math.min(1, 0.97 * lum).toFixed(3)})`);
+          coreGrad.addColorStop(0.44, `rgba(${r}, ${g}, ${b}, ${(0.85 * lum).toFixed(3)})`);
+          coreGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = coreGrad;
+          ctx.beginPath();
+          ctx.arc(orb.x, orb.y, rad * 1.68, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (displayedCreedOrb === idx && !activeHeresy) {
+            ctx.save();
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.65)`;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.arc(orb.x, orb.y, rad * 2.15, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          if (!activeHeresy && introBloom > 0.5) {
+            ctx.save();
+            ctx.globalCompositeOperation = 'source-over';
+            const labelAng = Math.atan2(orb.y - cy, orb.x - cx);
+            const distOffset = rad * 2.15 + 15;
+            const lx = orb.x + Math.cos(labelAng) * distOffset;
+            const ly = orb.y + Math.sin(labelAng) * distOffset;
+
+            const sigilAlpha = displayedCreedOrb === idx ? 0.94 : 0.58 * lum;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = '11.5px "Cormorant Garamond", "Songti TC", serif';
+            ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${Math.min(1, sigilAlpha).toFixed(3)})`;
+            ctx.fillText(orb.spec.name, lx, ly);
+
+            if (scutumAlpha > 0.05) {
+              ctx.font = '500 8.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+              ctx.fillStyle = `rgba(245, 239, 226, ${(0.72 * scutumAlpha).toFixed(3)})`;
+              ctx.fillText(orb.spec.eng, lx, ly + 12);
+            }
+            ctx.restore();
+          }
+        });
+      }
+
+      function drawCreaturelyCursor() {
+        if (pointer.cursorAlpha < 0.02) return;
+
+        const gx = pointer.smoothX;
+        const gy = pointer.smoothY;
+        const c = communionPresence;
+        const ca = pointer.cursorAlpha;
+
+        if (c > 0.04 && !activeHeresy) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          orbs.forEach((orb) => {
+            const [r, g, b] = orb.spec.rgb;
+            const rayGrad = ctx.createLinearGradient(orb.x, orb.y, gx, gy);
+            rayGrad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${(0.20 * c * ca).toFixed(3)})`);
+            rayGrad.addColorStop(1, `rgba(255, 240, 212, ${(0.35 * c * ca).toFixed(3)})`);
+
+            const mx = (orb.x + gx) * 0.5 + (cy - orb.y) * 0.12;
+            const my = (orb.y + gy) * 0.5 + (orb.x - cx) * 0.12;
+
+            ctx.strokeStyle = rayGrad;
+            ctx.lineWidth = 1.15;
+            ctx.beginPath();
+            ctx.moveTo(orb.x, orb.y);
+            ctx.quadraticCurveTo(mx, my, gx, gy);
+            ctx.stroke();
+          });
+
+          const vesselHalo = ctx.createRadialGradient(gx, gy, 2, gx, gy, 38 * c + 12);
+          vesselHalo.addColorStop(0, `rgba(255, 234, 196, ${(0.42 * c * ca).toFixed(3)})`);
+          vesselHalo.addColorStop(0.55, `rgba(220, 186, 238, ${(0.14 * c * ca).toFixed(3)})`);
+          vesselHalo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = vesselHalo;
+          ctx.beginPath();
+          ctx.arc(gx, gy, 38 * c + 12, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        const ringRadius = 7.5 + c * 3.5;
+        ctx.save();
+
+        ctx.strokeStyle = `rgba(5, 7, 14, ${(0.85 * ca).toFixed(3)})`;
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.arc(gx, gy, ringRadius, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const rimR = Math.round(176 + 79 * c);
+        const rimG = Math.round(184 + 54 * c);
+        const rimB = Math.round(202 - 14 * c);
+        ctx.strokeStyle = `rgba(${rimR}, ${rimG}, ${rimB}, ${((0.68 + 0.3 * c) * ca).toFixed(3)})`;
+        ctx.lineWidth = 1.35;
+        ctx.beginPath();
+        ctx.arc(gx, gy, ringRadius, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = c > 0.1
+          ? `rgba(255, 232, 186, ${((0.55 + 0.45 * c) * ca).toFixed(3)})`
+          : `rgba(188, 196, 216, ${(0.72 * ca).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(gx, gy, 2.3 + c * 1.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      // =========================================================================
+      // 8. MAIN ANIMATION FRAME
+      // =========================================================================
+      function tick(now) {
+        const harmonyFactor = updateSimulation(now);
+        render(harmonyFactor);
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
