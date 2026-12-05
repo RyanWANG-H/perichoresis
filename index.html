@@ -591,7 +591,7 @@
     }
 
     .node-south {
-      bottom: clamp(82px, 11.2vh, 112px);
+      bottom: clamp(96px, 12.5vh, 126px);
       left: 50%;
       transform: translateX(-50%) translateY(10px);
       max-width: min(545px, calc(100vw - 36px));
@@ -606,7 +606,7 @@
     .heresy-banner {
       position: fixed;
       left: 50%;
-      bottom: clamp(88px, 12.5vh, 120px);
+      bottom: clamp(96px, 12.8vh, 126px);
       transform: translateX(-50%) translateY(14px);
       width: min(620px, calc(100vw - 32px));
       padding: 16px 24px;
@@ -655,40 +655,27 @@
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
     }
 
-    /* Center-Bottom Contemplative Guidance */
-    .abide-pill {
-      position: fixed;
-      bottom: clamp(62px, 8.2vh, 80px);
-      left: 50%;
-      transform: translateX(-50%);
-      font-family: var(--sans-stack);
-      font-size: 11px;
-      letter-spacing: 0.07em;
-      color: var(--slate-whisper);
-      z-index: 11;
-      pointer-events: none;
-      text-align: center;
-      transition: color 0.4s ease, opacity 0.4s ease;
-      white-space: nowrap;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
-    }
-
-    /* Symmetric Axial Bottom Bar */
+    /* Symmetric Axial Bottom Bar & Unified Single-Line Dynamic Guidance */
     .bottom-bar {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      gap: 6px;
+      gap: 8px;
       text-align: center;
     }
 
-    .cluster-label {
+    .abide-pill {
       font-family: var(--sans-stack);
-      font-size: 10px;
-      letter-spacing: 0.17em;
-      text-transform: uppercase;
+      font-size: 11px;
+      line-height: 1.45;
+      letter-spacing: 0.06em;
       color: var(--slate-whisper);
+      pointer-events: none;
+      text-align: center;
+      max-width: min(680px, calc(100vw - 36px));
+      transition: color 0.4s ease, opacity 0.4s ease;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
     }
 
     .pill-row {
@@ -887,9 +874,6 @@
     }
 
     @media (max-width: 920px) {
-      .abide-pill {
-        display: none;
-      }
       .node-west, .node-east {
         max-width: clamp(155px, 28vw, 215px);
         padding: 8px 10px;
@@ -899,7 +883,7 @@
     @media (max-width: 680px) {
       .creed-card {
         top: auto;
-        bottom: 92px;
+        bottom: 98px;
         width: calc(100vw - 32px);
       }
       .artist-watermark {
@@ -910,7 +894,7 @@
     }
 
     @media (max-width: 540px) {
-      .node-west, .node-east {
+      .abide-pill, .node-west, .node-east {
         display: none;
       }
       .spec-grid {
@@ -978,11 +962,6 @@
     <div id="heresySub" class="heresy-sub">鬆開交互後，三個光體將自動復歸正統 Perichoresis 的動態平衡。</div>
   </div>
 
-  <!-- Subtle Center-Bottom Contemplative Guidance -->
-  <div id="guideWhisper" class="abide-pill">
-    懸停光體顯影《尼西亞信經》與三一盾圖 · 移入中心空席進入團契 · 按空白鍵切換靜觀錄屏模式
-  </div>
-
   <!-- Museum Architectural HUD -->
   <div id="hudLayer" class="hud-layer">
     <div class="left-dock">
@@ -1029,7 +1008,9 @@
     </div>
 
     <footer class="bottom-bar">
-      <div class="cluster-label">Heresy Stress-Test · 按住體驗張力邊界（或直接於畫布拖拽／滾輪操作光體）</div>
+      <div id="guideWhisper" class="abide-pill">
+        懸停光體顯影信經與三一盾圖 · 移入中心空席進入團契 · 按住下方或拖拽／滾輪測試張力邊界
+      </div>
       <div class="pill-row">
         <button class="stress-pill ui-interactive" data-stress="modalism" type="button">
           按住：形態論 · 消融
@@ -1924,9 +1905,9 @@
             ? '✦ 已固定位格信經與三一盾圖 · 再次點擊光體或空白處可釋放'
             : '✦ 輕點光體可固定信經與三一盾圖 · 移入中心空席進入團契';
         } else {
-          guideWhisper.style.opacity = '0.68';
-          guideWhisper.style.color = 'rgba(188, 196, 216, 0.46)';
-          guideWhisper.textContent = '懸停光體顯影《尼西亞信經》與三一盾圖 · 移入中心空席進入團契 · 按空白鍵切換靜觀錄屏模式';
+          guideWhisper.style.opacity = '0.72';
+          guideWhisper.style.color = 'rgba(188, 196, 216, 0.52)';
+          guideWhisper.textContent = '懸停光體顯影信經與三一盾圖 · 移入中心空席進入團契 · 按住下方或拖拽／滾輪測試張力邊界';
         }
       }
 
